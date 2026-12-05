@@ -1,0 +1,26 @@
+{
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "ref": "fd00b34ef636a3b69b82e500b18370664dc9274e",
+    "skills": {"impeccable": ".agents/skills/impeccable"}
+  },
+  "ui-ux-pro-max": {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "ref": "81926e821c58e2fd2072db285ff21ae68c19d01f",
+    "skills": {"ui-ux-pro-max": ".claude/skills/ui-ux-pro-max"}
+  },
+  "gsap": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "skills": {
+      "gsap-core": "skills/gsap-core",
+      "gsap-timeline": "skills/gsap-timeline",
+      "gsap-scrolltrigger": "skills/gsap-scrolltrigger",
+      "gsap-plugins": "skills/gsap-plugins",
+      "gsap-utils": "skills/gsap-utils",
+      "gsap-react": "skills/gsap-react",
+      "gsap-performance": "skills/gsap-performance",
+      "gsap-frameworks": "skills/gsap-frameworks"
+    }
+  }
+}
