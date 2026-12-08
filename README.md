@@ -5,8 +5,12 @@ Install skills once, then ask your coding agent to use the right tools in your p
 
 **18 skills · 11 tools · one repository**
 
-Independent community project. Not affiliated with or endorsed by OpenAI, Anthropic,
-or the listed tool vendors.
+> **Disclaimer:** This is an independent personal project. These are tools I use
+> in my everyday design and development work, collected here to make them easier
+> for others to discover and use. I am not affiliated with, sponsored by, or
+> endorsed by OpenAI, Anthropic, or any of the tool creators or companies mentioned
+> in this repository. All third-party tools, names, and trademarks belong to their
+> respective owners, and each tool remains subject to its own license and terms.
 
 ![Form & Field sample](docs/demo-desktop.jpg)
 
