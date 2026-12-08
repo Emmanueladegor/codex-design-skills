@@ -4,10 +4,10 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['README.md','CODEX-SETUP.md','LICENSE','THIRD-PARTY-NOTICES.md','CHANGELOG.md',
+FILES=['README.md','CODEX-SETUP.md','CLAUDE-SETUP.md','LICENSE','THIRD-PARTY-NOTICES.md','CHANGELOG.md',
        'MAINTAINING.md','VERSION','install_design_tools.py','upstream.json','.gitignore']
 DIRS=['skills','tests','scripts','docs','.github','demo']
-EXCLUDE={'node_modules','dist','.git','.agents','.codex','.impeccable','__pycache__','.DS_Store',
+EXCLUDE={'node_modules','dist','.git','.agents','.claude','.codex','.impeccable','__pycache__','.DS_Store',
          'test-results','playwright-report','assets'}
 version=(ROOT/'VERSION').read_text().strip()
 output=ROOT/'release'/f'codex-design-skills-v{version}.zip'

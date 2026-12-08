@@ -63,4 +63,33 @@ class InstallTests(unittest.TestCase):
         self.assertTrue((project/'.agents/skills/lenis/SKILL.md').is_file())
         self.assertFalse((Path(self.temp.name)/'home').exists())
 
+    def test_claude_project_is_isolated_from_codex(self):
+        project=Path(self.temp.name)/'project with spaces'
+        self.assertEqual(installer.main(['--agent','claude','--project',str(project),'--local-only']),0)
+        for name in installer.LOCAL:
+            self.assertTrue((project/'.claude/skills'/name/'SKILL.md').is_file())
+        self.assertFalse((project/'.agents').exists())
+    def test_claude_config_dir_does_not_use_codex_home(self):
+        config=Path(self.temp.name)/'claude config'
+        codex=Path(self.temp.name)/'codex'
+        with patch.dict('os.environ',{'CLAUDE_CONFIG_DIR':str(config),'CODEX_HOME':str(codex)}):
+            self.assertEqual(installer.main(['--agent','claude','--only','lenis']),0)
+        self.assertTrue((config/'skills/lenis/SKILL.md').is_file())
+        self.assertFalse(codex.exists())
+    def test_explicit_destination_overrides_agent_home(self):
+        with patch.dict('os.environ',{'CLAUDE_CONFIG_DIR':str(Path(self.temp.name)/'unused')}):
+            self.assertEqual(installer.main(['--agent','claude','--dest',str(self.dest),'--only','lenis']),0)
+        self.assertTrue((self.dest/'lenis/SKILL.md').is_file())
+        self.assertFalse((Path(self.temp.name)/'unused').exists())
+    def test_upstream_notices_accompany_skill(self):
+        def fake_fetch(entry, folder):
+            skill=folder/entry['path'];skill.mkdir(parents=True)
+            (skill/'SKILL.md').write_text('---\nname: impeccable\ndescription: Design guidance\n---\n')
+            for name in entry['notices']:(folder/name).write_text('Original '+name)
+            return folder
+        with patch.object(installer,'fetch',side_effect=fake_fetch):
+            installer.install(['impeccable'],self.dest,installer.catalog())
+        for name in ['LICENSE','NOTICE.md']:
+            self.assertEqual((self.dest/'impeccable'/name).read_text(),'Original '+name)
+
 if __name__=='__main__':unittest.main()

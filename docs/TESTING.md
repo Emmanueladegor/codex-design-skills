@@ -72,3 +72,10 @@ npm run dev
 
 Repeat the interaction checks above. Use the development page's accessibility
 button, inspect reported manual-review items, and test keyboard navigation.
+
+## Claude Code support — 2026-12-08
+
+All 12 Python installer tests pass, including isolated Claude project installs,
+CLAUDE_CONFIG_DIR, explicit destinations, preservation, rollback, and upstream
+notice copying. Claude Code is not installed on the test host: in-app discovery,
+model behavior, and optional upstream hooks have not been verified.

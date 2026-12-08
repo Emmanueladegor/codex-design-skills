@@ -1,7 +1,7 @@
 # Sources and ownership
 
 This is an independent toolkit maintained by Emmanueladegor. It is not endorsed by
-OpenAI or the named tool vendors. Names and trademarks belong to their owners.
+OpenAI, Anthropic, or the named tool vendors. Names and trademarks belong to their owners.
 
 The installer downloads these upstream skills directly at the reviewed commits
 in `upstream.json`. They are not reauthored as community skills:
@@ -9,6 +9,10 @@ in `upstream.json`. They are not reauthored as community skills:
 - [Impeccable](https://github.com/pbakaus/impeccable): Paul Bakaus and contributors.
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): upstream authors and contributors.
 - [GSAP Skills](https://github.com/greensock/gsap-skills): GreenSock and contributors.
+
+New upstream installs retain their root LICENSE (and Impeccable NOTICE.md) in
+each installed skill folder. Impeccable is Apache-2.0; UI UX Pro Max and GSAP
+skills are MIT. This does not change the separate GSAP runtime license.
 
 Review each upstream repository's license and notices before redistribution.
 Downloaded skills may include launchers or scripts; the installer copies those

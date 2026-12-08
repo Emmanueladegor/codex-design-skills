@@ -17,3 +17,5 @@ release/
 
 .impeccable/
 *.local.json
+
+demo/.claude/

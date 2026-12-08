@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install Codex design skills, not website dependencies. Python 3.9+; Git for upstream skills."""
+"""Install design skills for Codex or Claude Code, not website dependencies. Python 3.9+; Git for upstream skills."""
 import argparse
 import json
 import os
@@ -46,7 +46,7 @@ def fetch(source, folder):
         ['git', 'init', '--quiet', str(folder)],
         ['git', '-C', str(folder), 'remote', 'add', 'origin', f'https://github.com/{repo}.git'],
         ['git', '-C', str(folder), 'fetch', '--quiet', '--depth=1', '--filter=blob:none', 'origin', ref],
-        ['git', '-C', str(folder), 'checkout', '--quiet', 'FETCH_HEAD', '--', *source['skills'].values()],
+        ['git', '-C', str(folder), 'checkout', '--quiet', 'FETCH_HEAD', '--', *source['skills'].values(), *source['notices']],
     ]
     env = dict(os.environ, GIT_TERMINAL_PROMPT='0')
     for command in commands:
@@ -86,6 +86,9 @@ def install(names, destination, entries, dry_run=False):
                 if key not in fetched:
                     fetched[key] = fetch(entry, staging / key)
                 source_path = fetched[key] / entry['path']
+                # Keep upstream license texts with every independently installed skill.
+                for notice in entry['notices']:
+                    shutil.copy2(fetched[key] / notice, source_path / notice)
             valid_skill(source_path)
             prepared[name] = source_path
         destination.mkdir(parents=True, exist_ok=True)
@@ -109,9 +112,11 @@ def install(names, destination, entries, dry_run=False):
 def main(argv=None):
     entries = catalog()
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--agent', choices=['codex', 'claude'], default='codex',
+                        help='Target agent (default: codex; claude means Claude Code)')
     location = parser.add_mutually_exclusive_group()
     location.add_argument('--dest', type=Path, help='Explicit skills directory (useful for testing)')
-    location.add_argument('--project', type=Path, help='Install into PROJECT/.agents/skills')
+    location.add_argument('--project', type=Path, help='Install into PROJECT/.agents/skills (Codex) or PROJECT/.claude/skills (Claude)')
     parser.add_argument('--only', nargs='+', choices=sorted([*entries, 'gsap']))
     parser.add_argument('--local-only', action='store_true', help='Install bundled skills without network access')
     parser.add_argument('--dry-run', action='store_true', help='Preview without network calls or writes')
@@ -128,8 +133,14 @@ def main(argv=None):
         if args.only and any(name not in LOCAL for name in names):
             parser.error('--local-only cannot be combined with an upstream skill in --only')
         names = [name for name in names if name in LOCAL]
-    destination = args.dest or (args.project / '.agents/skills' if args.project else
-                               Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) / 'skills')
+    if args.dest is not None:
+        destination = args.dest
+    elif args.project is not None:
+        destination = args.project / ('.claude/skills' if args.agent == 'claude' else '.agents/skills')
+    elif args.agent == 'claude':
+        destination = Path(os.environ.get('CLAUDE_CONFIG_DIR', str(Path.home() / '.claude'))) / 'skills'
+    else:
+        destination = Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) / 'skills'
     destination = destination.expanduser().resolve()
     print(f'Skills directory: {destination}', flush=True)
     try:
@@ -138,7 +149,10 @@ def main(argv=None):
             print('Preview complete. No downloads or changes.')
         else:
             print(f'Installed {len(installed)} skills. Existing skills were preserved.')
-            print('Use a new Codex turn; reload if needed. Type $ to browse skills.')
+            if args.agent == 'claude':
+                print('Open Claude Code in your project. Invoke skills with /lenis or /gsap-react.')
+            else:
+                print('Use a new Codex turn; reload if needed. Type $ to browse skills.')
             print('No npm packages, MCP accounts, hooks, or browser extensions were installed.')
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as exc:

@@ -1,15 +1,18 @@
-# Codex Design Skills
+# Design Skills for Codex and Claude Code
 
-A growing collection of design skills for Codex, maintained by **Emmanueladegor**.
-Install skills once, then ask Codex to use the right tools in your projects.
+A growing collection of design skills for Codex and Claude Code, maintained by **Emmanueladegor**.
+Install skills once, then ask your coding agent to use the right tools in your projects.
 
 **18 skills · 11 tools · one repository**
+
+Independent community project. Not affiliated with or endorsed by OpenAI, Anthropic,
+or the listed tool vendors.
 
 ![Form & Field sample](docs/demo-desktop.jpg)
 
 ## What this installs
 
-This installs **Codex skill folders**, not a frontend stack. You do not need Node.js,
+This installs **agent skill folders**, not a frontend stack. You do not need Node.js,
 a React app, or an API key to install the skills. Libraries are added to a project
 only when you ask Codex to implement something that needs them.
 
@@ -83,6 +86,36 @@ Open the extracted folder in Codex and say:
 Attach the full extracted toolkit or give Codex the repository; the Python file
 alone needs `skills/` and `upstream.json` alongside it.
 
+## Install into Claude Code
+
+From the extracted repository, run:
+
+```sh
+python3 install_design_tools.py --agent claude --dry-run
+python3 install_design_tools.py --agent claude
+# Or install only for one project:
+python3 install_design_tools.py --agent claude --project /path/to/project
+# Or select tools:
+python3 install_design_tools.py --agent claude --only lenis impeccable gsap
+```
+
+Personal installs use `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills` when set).
+Project installs use `.claude/skills`. Codex remains the default when `--agent` is
+omitted. `--dest` overrides the destination for either agent; existing skills are
+preserved. On Windows, replace `python3` with `py -3`.
+
+In Claude Code, use `/impeccable`, `/lenis`, or `/gsap-react`, replacing the `$`
+prefix in the examples below with `/`. Open a new session if skills do not appear.
+You can also ask Claude Code to follow [CLAUDE-SETUP.md](CLAUDE-SETUP.md).
+This filesystem installer targets Claude Code; it does not upload skills to claude.ai.
+See [Claude Code's skill documentation](https://code.claude.com/docs/en/skills).
+
+Upstream instructions are preserved. Resolve script paths relative to each installed
+skill's directory, even where examples show `.agents/skills`. Optional upstream
+hooks and shortcut generation are not tested across both agents. The 21st.dev
+guide includes a Codex-specific CLI example; do not run that command for Claude.
+Consult 21st.dev for its current Claude integration when connecting the service.
+
 ## Use the skills
 
 ```text
@@ -139,7 +172,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Local verification includes a fresh download/install of all 18 skills, a rerun
-that preserves them, eight installer tests, UI UX Pro Max's search script, a
+that preserves them, installer regression tests, UI UX Pro Max's search script, a
 production build, lint, and browser interaction checks at desktop and phone widths.
 See [the test report](docs/TESTING.md) for exact coverage and limitations.
 
@@ -156,4 +189,7 @@ copy, back up the installed folder, and replace only the skill you intend to upd
 
 See [MAINTAINING.md](MAINTAINING.md) and [publishing instructions](docs/PUBLISHING.md).
 Original toolkit code and guidance are MIT licensed. Upstream material retains its
-own license. This project is independent of OpenAI and the named tool vendors.
+own license. New upstream installations include their license and notice files.
+Existing installations are preserved, including any missing notices from v0.1.0;
+stage a fresh installation and copy the matching license/notice files into those
+older skill folders. Do not replace customized skill instructions.
